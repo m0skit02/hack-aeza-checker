@@ -1,1 +1,276 @@
-# hack-aeza-checker
+# \# 🕵️‍♂️ AEZA Checker
+
+# 
+
+# \*\*AEZA Checker\*\* — это распределённая система мониторинга и проверки сетевых ресурсов.  
+
+# Она состоит из центрального backend-сервера и агентов, которые выполняют проверки (ping, tcp, http, dns и другие).
+
+# 
+
+# ---
+
+# 
+
+# \## 🚀 Возможности
+
+# 
+
+# \- 📡 \*\*Агенты\*\* получают задачи с сервера через Redis и отправляют результаты обратно.  
+
+# \- 🧠 \*\*Backend\*\* управляет агентами, задачами и собирает результаты.  
+
+# \- 📊 \*\*Метрики\*\* считают количество выполненных проверок за день.  
+
+# \- 🧰 REST API для управления агентами, задачами, результатами и метриками.  
+
+# \- 🐳 Полная поддержка \*\*Docker\*\* для быстрого запуска.
+
+# 
+
+# ---
+
+# 
+
+# \## ⚙️ Запуск проекта
+
+# 
+
+# 1\. Клонирование репозитория
+
+# git clone https://github.com/<your\_username>/aeza-checker.git
+
+# cd aeza-checker
+
+
+
+# 2\. Настройка окружения
+
+# Создай файл .env в корне проекта:
+
+# 
+
+# \# Redis
+
+# REDIS\_HOST=redis
+
+# REDIS\_PORT=6379
+
+# REDIS\_PASSWORD=
+
+# REDIS\_DB=0
+
+# 
+
+# \# PostgreSQL
+
+# POSTGRES\_HOST=postgres
+
+# POSTGRES\_PORT=5432
+
+# POSTGRES\_USER=postgres
+
+# POSTGRES\_PASSWORD=postgres
+
+# POSTGRES\_DATABASE=hackaton
+
+# POSTGRES\_SSL\_MODE=disable
+
+# 
+
+# \# App
+
+# APP\_PORT=8081
+
+# APP\_HOST=0.0.0.0
+
+
+
+
+
+# 3\. Запуск через Docker Compose
+
+# 
+
+# docker-compose up --build
+
+
+
+# После запуска:
+
+# 
+
+# Сервер доступен по адресу: http://localhost:8081
+
+# 
+
+# Redis — на порту 6379
+
+# 
+
+# PostgreSQL — на 44897 (или указанном в .env)
+
+# 
+
+# 📡 API Эндпоинты
+
+
+
+# 🧍 Агенты
+
+# Метод	Endpoint	Описание
+
+# POST	/api/agents	Создать агента
+
+# GET	/api/agents	Получить всех агентов
+
+# GET	/api/agents/:id	Получить агента по ID
+
+# PUT	/api/agents/:id/status	Обновить статус агента
+
+# PUT	/api/agents/:id/heartbeat	Обновить heartbeat
+
+# 
+
+# 🧩 Задачи (Tasks)
+
+# Метод	Endpoint	Описание
+
+# POST	/api/tasks	Создать задачу
+
+# GET	/api/tasks	Получить все задачи
+
+# PUT	/api/tasks/:id	Обновить задачу
+
+# DELETE	/api/tasks/:id	Удалить задачу
+
+# 
+
+# 📊 Результаты (Results)
+
+# Метод	Endpoint	Описание
+
+# POST	/api/results	Создать результат
+
+# GET	/api/results	Получить все результаты
+
+# GET	/api/results/task/:task\_id	Получить результаты по задаче
+
+# GET	/api/results/agent/:agent\_id	Получить результаты по агенту
+
+# DELETE	/api/results/:id	Удалить результат
+
+# 
+
+# 📈 Метрики (Metrics)
+
+# Метод	Endpoint	Описание
+
+# GET	/api/metrics	Получить все метрики (по дням)
+
+# 
+
+# 🧪 Примеры API-запросов
+
+# ▶️ Создание агента
+
+# 
+
+# curl -X POST http://localhost:8081/api/agents \\
+
+# &nbsp; -H "Content-Type: application/json" \\
+
+# &nbsp; -d '{"name":"agent-1","ip\_address":"192.168.0.10"}'
+
+# 🧩 Создание задачи
+
+# 
+
+# curl -X POST http://localhost:8081/api/tasks \\
+
+# &nbsp; -H "Content-Type: application/json" \\
+
+# &nbsp; -d '{
+
+# &nbsp;   "target": "google.com",
+
+# &nbsp;   "checks": \["ping", "http", "https", "dns\_a"],
+
+# &nbsp;   "agent\_id": "552e8400-e29b-41d4-a716-446655440001",
+
+# &nbsp;   "requested\_by": "admin"
+
+# &nbsp; }'
+
+# 📊 Получение метрик
+
+# 
+
+# curl http://localhost:8081/api/metrics
+
+
+
+
+
+# 🧠 Технологии
+
+# Golang 1.24+
+
+# 
+
+# Gin — HTTP фреймворк
+
+# 
+
+# GORM — ORM для PostgreSQL
+
+# 
+
+# Redis — очередь задач
+
+# 
+
+# PostgreSQL 15
+
+# 
+
+# Docker \& Docker Compose
+
+# 
+
+# UUID / JSONB для идентификаторов и хранения данных
+
+# 
+
+# 🧩 Пример вывода агента
+
+# 
+
+# 🚀 Starting agent 'Agent001' (552e8400-e29b-41d4-a716-446655440001)
+
+# 📡 API: http://localhost:8081
+
+# 💾 Redis: localhost
+
+# 🧩 Received task: google.com (\[ping http https dns\_a dns\_ns] checks)
+
+# ✅ ping google.com OK (151ms)
+
+# ✅ http google.com OK (371ms, status: 200)
+
+# ✅ https google.com OK (452ms, status: 200)
+
+# ✅ Results successfully sent to API
+
+
+
+
+
+# 🛠️ Автор
+
+# 👨‍💻 Разработчики: Гусев Олег, Борисов Павел, Красавин Стас, Лазуренко Сергей
+
+# 📅 Версия: 9ba4fb
+
+# 🌿 Ветка: main
+
